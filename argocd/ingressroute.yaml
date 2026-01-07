@@ -1,0 +1,27 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: argocd-ingressroute
+  namespace: argocd
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`argocd.test`)
+      services:
+        - name: argocd-server
+          port: 80
+      middlewares:
+        - name: argocd-websocket
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: argocd-websocket
+  namespace: argocd
+spec:
+  headers:
+    sslRedirect: false
+    customRequestHeaders:
+      X-Forwarded-Proto: "http"
