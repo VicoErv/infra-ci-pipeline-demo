@@ -1,3 +1,6 @@
 [submodule "company-profile"]
 	path = company-profile
 	url = git@github.com:vicoerv/company-profile
+[submodule "idp-rust"]
+	path = idp-rust
+	url = git@github.com:vicoerv/idp-rust
